@@ -306,8 +306,8 @@ body[data-page="admin"] #admin-lectures::-webkit-scrollbar-track { background: #
 @media (max-width: 650px) {
   body[data-page="lectures"] #lecture-results,
   body[data-page="admin"] #admin-lectures {
-    height: calc(100dvh - 160px) !important;
-    max-height: calc(100dvh - 160px) !important;
+    height: calc(100dvh - 150px) !important;
+    max-height: calc(100dvh - 150px) !important;
     padding: 6px 9px !important;
   }
   body[data-page="lectures"] #lecture-results .lecture-row,
