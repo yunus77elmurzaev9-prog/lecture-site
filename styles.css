@@ -66,6 +66,7 @@ body{min-height:100vh;display:flex;flex-direction:column}
 .detail-heading{align-items:flex-start;flex-direction:column}.download-button{width:100%}.document-preview{padding:16px}.lecture-name{font-size:17px}.admin-panel{padding:18px}
 }
 
+
 body[data-page="home"]{--paper:#f3f0e9;--ink:#30343a;--wine:#873b49;--muted:#81776d;position:relative;isolation:isolate;overflow-x:hidden;color:var(--ink);background:var(--paper)}
 body[data-page="home"]::before{content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;background:url("animals.svg") center center/100% 100% no-repeat;opacity:.105}
 body[data-page="home"] .site-header{padding:20px 34px}
@@ -85,6 +86,7 @@ body[data-page="home"] .quote-card.is-changing{opacity:0;transform:translateY(5p
 .quote-text{margin:0 0 6px;color:#38343a;font:italic 17px/1.45 Georgia,"Times New Roman",serif}
 .quote-author{color:#81776d;font:12px Arial,sans-serif}
 body[data-page="home"] .site-footer{position:relative;z-index:2;background:#25272b;color:#eee9e1;letter-spacing:.2px}
+
 
 body[data-page="search"],body[data-page="lectures"]{--paper:#f3f0e9;--ink:#30343a;--wine:#873b49;position:relative;isolation:isolate;overflow-x:hidden;color:var(--ink);background:var(--paper)}
 body[data-page="search"]::before,body[data-page="lectures"]::before{content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;background:url("animals.svg") center center/100% 100% no-repeat;opacity:.105}
@@ -109,8 +111,10 @@ body[data-page="search"] .lecture-name:hover{color:#873b49}
 body[data-page="search"] .row-arrow{color:#873b49}
 body[data-page="search"] .site-footer,body[data-page="lectures"] .site-footer{background:#25272b;color:#eee9e1}
 
+
 body[data-page="lectures"] .page-main{width:min(1000px,calc(100% - 48px));margin:58px auto 90px}
 body[data-page="lectures"] .page-main h1{margin-bottom:34px}
+
 
 body[data-page="lectures"] #lecture-results,
 body[data-page="admin"] #admin-lectures{
@@ -152,6 +156,7 @@ body[data-page="admin"] #admin-lectures .lecture-row:hover{
   box-shadow:none;
 }
 
+
 body[data-page="lectures"] #lecture-results .lecture-row::before,
 body[data-page="admin"] #admin-lectures .lecture-row::before{
   counter-increment:lecture-number;
@@ -175,11 +180,13 @@ body[data-page="admin"] #admin-lectures .lecture-name:hover{color:#873b49}
 body[data-page="lectures"] #lecture-results .row-arrow{flex:none;color:#873b49}
 body[data-page="admin"] #admin-lectures .delete-button{flex:none;margin-left:8px}
 
+
 body[data-page="lectures"] #lecture-results>.muted,
 body[data-page="admin"] #admin-lectures>.muted{
   padding:18px 6px;
   color:#81776d;
 }
+
 
 body[data-page="lectures"] #lecture-results::-webkit-scrollbar,
 body[data-page="admin"] #admin-lectures::-webkit-scrollbar{width:9px}
@@ -220,4 +227,92 @@ body[data-page="admin"] #admin-lectures::-webkit-scrollbar-track{background:#eee
   body[data-page="lectures"] #lecture-results .lecture-name,
   body[data-page="admin"] #admin-lectures .lecture-name{font-size:15px}
   body[data-page="admin"] #admin-lectures .delete-button{font-size:12px}
+}
+
+
+body[data-page="lectures"] #lecture-results,
+body[data-page="admin"] #admin-lectures {
+  display: block !important;
+  height: 420px !important;
+  max-height: 420px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  box-sizing: border-box !important;
+  border: 1px solid #b8aaa0 !important;
+  border-radius: 14px !important;
+  padding: 8px 14px !important;
+  margin-top: 20px !important;
+  background: rgba(255,255,255,.55) !important;
+  counter-reset: lecture-number;
+  scrollbar-width: thin;
+  scrollbar-color: #b8aaa0 #eeeae4;
+}
+
+body[data-page="lectures"] #lecture-results .lecture-row,
+body[data-page="admin"] #admin-lectures .lecture-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 15px 8px !important;
+  border: 0 !important;
+  border-bottom: 1px solid #e3ded7 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+body[data-page="lectures"] #lecture-results .lecture-row::before,
+body[data-page="admin"] #admin-lectures .lecture-row::before {
+  counter-increment: lecture-number;
+  content: counter(lecture-number) ".";
+  display: block;
+  flex: 0 0 32px;
+  color: #873b49;
+  font: 16px Arial, sans-serif;
+  text-align: center;
+}
+
+body[data-page="lectures"] #lecture-results .lecture-name,
+body[data-page="admin"] #admin-lectures .lecture-name {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  color: #34343a;
+  font-size: 17px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+body[data-page="lectures"] #lecture-results .row-arrow,
+body[data-page="admin"] #admin-lectures .delete-button {
+  flex: 0 0 auto !important;
+  margin-left: auto;
+}
+
+body[data-page="lectures"] #lecture-results::-webkit-scrollbar,
+body[data-page="admin"] #admin-lectures::-webkit-scrollbar { width: 9px; }
+body[data-page="lectures"] #lecture-results::-webkit-scrollbar-thumb,
+body[data-page="admin"] #admin-lectures::-webkit-scrollbar-thumb {
+  background: #b8aaa0;
+  border-radius: 10px;
+}
+body[data-page="lectures"] #lecture-results::-webkit-scrollbar-track,
+body[data-page="admin"] #admin-lectures::-webkit-scrollbar-track { background: #eeeae4; }
+
+@media (max-width: 650px) {
+  body[data-page="lectures"] #lecture-results,
+  body[data-page="admin"] #admin-lectures {
+    height: 360px !important;
+    max-height: 360px !important;
+    padding: 6px 9px !important;
+  }
+  body[data-page="lectures"] #lecture-results .lecture-row,
+  body[data-page="admin"] #admin-lectures .lecture-row {
+    gap: 8px !important;
+    padding: 13px 3px !important;
+  }
 }
