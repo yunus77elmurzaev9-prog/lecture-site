@@ -145,3 +145,75 @@ body[data-page="search"] .page-main{margin:38px auto 60px}
 body[data-page="search"] .search-input{height:56px}
 body[data-page="search"] .lecture-row{padding:15px}
 }
+body[data-page="lectures"] #lecture-results,
+
+body[data-page="admin"] #admin-lectures {
+  height: 420px;
+  max-height: 420px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border: 1px solid #c9c3ba;
+  border-radius: 12px;
+  padding: 8px 14px;
+  margin-top: 20px;
+  background: rgba(255, 255, 255, 0.65);
+  counter-reset: lecture-number;
+}
+
+body[data-page="lectures"] #lecture-results .lecture-row,
+body[data-page="admin"] #admin-lectures .lecture-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 6px;
+  border-bottom: 1px solid #e3ded7;
+}
+
+body[data-page="lectures"] #lecture-results .lecture-row::before,
+body[data-page="admin"] #admin-lectures .lecture-row::before {
+  counter-increment: lecture-number;
+  content: counter(lecture-number) ".";
+  flex: 0 0 32px;
+  color: #873b49;
+  font: 16px Arial, sans-serif;
+  text-align: center;
+}
+
+body[data-page="lectures"] #lecture-results .lecture-name,
+body[data-page="admin"] #admin-lectures .lecture-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+body[data-page="lectures"] #lecture-results::-webkit-scrollbar,
+body[data-page="admin"] #admin-lectures::-webkit-scrollbar {
+  width: 9px;
+}
+
+body[data-page="lectures"] #lecture-results::-webkit-scrollbar-thumb,
+body[data-page="admin"] #admin-lectures::-webkit-scrollbar-thumb {
+  background: #b8aaa0;
+  border-radius: 10px;
+}
+
+body[data-page="lectures"] #lecture-results::-webkit-scrollbar-track,
+body[data-page="admin"] #admin-lectures::-webkit-scrollbar-track {
+  background: #eeeae4;
+  border-radius: 10px;
+}
+
+@media (max-width: 650px) {
+  body[data-page="lectures"] #lecture-results,
+  body[data-page="admin"] #admin-lectures {
+    height: 360px;
+    max-height: 360px;
+    padding: 6px 9px;
+  }
+
+  body[data-page="lectures"] #lecture-results .lecture-row,
+  body[data-page="admin"] #admin-lectures .lecture-row {
+    gap: 8px;
+    padding: 13px 3px;
+  }
+}
